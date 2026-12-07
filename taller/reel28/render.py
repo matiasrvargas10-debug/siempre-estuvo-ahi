@@ -2,10 +2,12 @@ import sys; sys.path.insert(0, '/home/claude/lib')
 from common import *
 FOLD = '/home/claude/reel28'
 D, ST, TOTAL = timeline(FOLD)
-I = {k: load_fit(f"{FOLD}/img/{k}.jpg") for k in ('i1', 'i2', 'i3', 'i5', 'i6', 'i7', 'i8')}
+I = {k: load_fit(f"{FOLD}/img/{k}.jpg") for k in ('i1', 'i2', 'i3', 'i5', 'i6', 'i7', 'i8', 'costa', 'cami', 'sjosep')}
 CR = {'i1': "Basílica de Santa Maria · Foto: Martinge636 · CC BY-SA 4.0", 'i2': "Torre Llauder · Foto: Friviere · CC BY 3.0",
       'i3': "Torre Llauder · Foto: Friviere · CC BY 3.0", 'i5': "Torre Llauder · Foto: Friviere · CC BY 3.0",
-      'i6': "Termas de Iluro, pl. de Can Xammar · Foto: Enric · CC BY-SA 4.0", 'i8': "Mosaico de Iluro · Foto: Albert Aymà", 'i7': "Can Serra · Foto: Martinge636 · CC BY-SA 4.0"}
+      'i6': "Termas de Iluro, pl. de Can Xammar · Foto: Enric · CC BY-SA 4.0", 'i8': "Mosaico de Iluro · Foto: Albert Aymà", 'i7': "Can Serra · Foto: Martinge636 · CC BY-SA 4.0",
+      'costa': "Costa del Maresme · Foto: Maria Rosa Ferré · CC BY-SA 2.0", 'cami': "Camí del Mig, Cabrera de Mar · Foto: Pere López Brosa · CC BY-SA 4.0",
+      'sjosep': "Carrer de Sant Josep, Mataró · Foto: Enric · CC BY-SA 4.0"}
 B0 = [0.0] + [s - 0.2 for s in ST[1:]] + [ST[-1] + D[-1] + 0.4, TOTAL]
 T = TITLE; B = BODY
 
@@ -62,8 +64,21 @@ def scene(i, t):
         fr = box(fr, 200, [("Iluro", T(120), LADRILLO), ("fundada hacia el 80-70 a. C.", B(50), OSCURO)], a)
         if t > s + 3.6: fr = box(fr, 1380, [("en el cerro donde hoy", B(50), OSCURO), ("está el casco antiguo", T(66), OSCURO)], ease((t - s - 3.6) / 0.3))
         return fr, 'i1'
-    if i == 2: return maresme(s, t), None
-    if i == 3: return route(s, t), None
+    if i == 2:
+        fr = photo('costa', t, s, e, z0=1.0, z1=1.12, fx=0.55, fy=0.6)
+        fr = box(fr, 200, [("El centro", T(80), OSCURO), ("del Maresme", T(80), LADRILLO)], a)
+        if t > s + 0.6:
+            fr = box(fr, 1250, [("Baetulo · Badalona", B(46), OSCURO), ("Iluro · Mataró", T(70), LADRILLO), ("Blanda · Blanes", B(46), OSCURO)], ease((t - s - 0.6) / 0.3))
+        return fr, 'costa'
+    if i == 3:
+        if t < s + 3.0:
+            fr = photo('cami', t, s, s + 3.0, z0=1.0, z1=1.12, fx=0.5, fy=0.55)
+            fr = box(fr, 200, [("La Vía Augusta", T(84), LADRILLO), ("la gran calzada romana", B(48), OSCURO)], a)
+            if t > s + 1.2: fr = box(fr, 1380, [("hoy, el Camí del Mig", T(68), OSCURO)], ease((t - s - 1.2) / 0.3))
+            return fr, 'cami'
+        fr = photo('sjosep', t, s + 3.0, e, z0=1.0, z1=1.1, fx=0.5, fy=0.4)
+        fr = box(fr, 1380, [("y la calle", B(50), OSCURO), ("de Sant Josep", T(80), LADRILLO)], ease((t - s - 3.0) / 0.3))
+        return fr, 'sjosep'
     if i == 4:
         fr = photo('i1', t, s, e, z0=1.15, z1=1.3, fy=0.55)
         fr = box(fr, 200, [("Donde hoy está", B(52), OSCURO), ("Santa Maria", T(90), LADRILLO)], a)
@@ -104,9 +119,14 @@ def scene(i, t):
 def frame(t):
     i = max(j for j in range(len(B0) - 1) if t >= B0[j])
     fr, k = scene(i, t)
-    if i > 0 and t - B0[i] < 0.35:
-        prev, _ = scene(i - 1, B0[i] - 0.001)
-        fr = Image.blend(prev, fr, (t - B0[i]) / 0.35)
+    q = (t - B0[i]) / 0.4
+    if i > 0 and q < 1:
+        dark = Image.new("RGB", (W, H), (0, 0, 0))
+        if q < 0.5:
+            prev, k = scene(i - 1, B0[i] - 0.001)
+            fr = Image.blend(prev, dark, q * 2 * 0.85)
+        else:
+            fr = Image.blend(fr, dark, (1 - (q - 0.5) * 2) * 0.85)
     return credit_txt(fr, CR.get(k))
 
 if __name__ == "__main__":
@@ -115,4 +135,4 @@ if __name__ == "__main__":
         print(B0, TOTAL); sys.exit()
     music(FOLD, TOTAL, [[45, 52, 57, 60, 64], [43, 50, 55, 58, 62], [41, 48, 53, 57, 60], [40, 47, 52, 56, 59]])
     encode(frame, TOTAL, f"{FOLD}/video.mp4")
-    mix(FOLD, ST, TOTAL, 'iluro_parte2.mp4', click_t=B0[-2] + 1.35)
+    mix(FOLD, ST, TOTAL, 'iluro_parte2_v3.mp4', click_t=B0[-2] + 1.35)
