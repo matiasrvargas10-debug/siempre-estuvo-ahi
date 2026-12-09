@@ -30,7 +30,7 @@ def scene(i, t):
     s, e = SB[i], SB[i + 1]; p = (t - s) / (e - s); a = ease((t - s) / 0.4)
     if i == 0:
         L = IM['lejos']; k = ease(min(1, t / 3.3) ** 1.2)
-        fr = cam(L, lerp(560, 330, k), lerp(720, 360, k), lerp(1440, 520, k))
+        fr = cam(L, lerp(560, 352, k), lerp(720, 470, k), lerp(1440, 700, k))
         fr = box(fr, 300, [("La ves todos los días…", T(68), OSC)], ease((t - 0.1) / 0.35))
         if t > S[0] + 1.55: fr = box(fr, 1330, [("y no sabes", B(54), OSC), ("qué hay arriba", T(84), LAD)], ease((t - S[0] - 1.55) / 0.35))
         return fr, 'lejos'
