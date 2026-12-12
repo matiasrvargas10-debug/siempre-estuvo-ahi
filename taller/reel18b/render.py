@@ -1,13 +1,15 @@
 import sys; sys.path.insert(0, '/home/claude/lib')
 from common import *
 FOLD = '/home/claude/reel18b'
-KEEP = [0, 2, 3, 4, 5, 7, 8]
 D, ST, TOTAL = timeline(FOLD)
-I = {k: load_fit(f"{FOLD}/img/{k}.jpg") for k in ('m1', 'm2', 'm3', 'm5', 'm6', 'm7', 'm8')}
+I = {k: load_fit(f"{FOLD}/img/{k}.jpg") for k in ('m1', 'm2', 'm3', 'm5', 'm6', 'm7', 'm8', 'obrera', 'mercat', 'antonet', 'usarmy', 'mapa1957')}
 CR = {'m1': "Burriac · Foto: Pere López Brosa · CC BY-SA 4.0", 'm2': "Mosaico de Iluro · Foto: Albert Aymà",
       'm3': "Antigua estación de Mataró, c. 1900 · J. Thomas · dominio público", 'm5': "Antigua fábrica Ymbern · Foto: Martinge636 · CC BY-SA 4.0",
       'm6': "Can Marfà · Foto: Pere López Brosa · CC BY-SA 4.0", 'm7': "Rocafonda al fondo · Foto: Pere López Brosa · CC BY-SA 4.0",
-      'm8': "Estación de Mataró · Foto: Martinge636 · CC BY-SA 4.0"}
+      'm8': "Estación de Mataró · Foto: Martinge636 · CC BY-SA 4.0",
+      'obrera': "La Obrera Mataronense, 1882 · Autor desconocido · Dominio público", 'mercat': "Plaça del Mercat, 1925 · Josep Salvany · Dominio público",
+      'antonet': "Cal Antonet, 1926-27 · Jordi Audet · Dominio público", 'usarmy': "Mataró en 1943 · US Army Map Service · Dominio público",
+      'mapa1957': "Mataró en 1957 · Mapa: Alex Otero · CC BY-SA 3.0"}
 B0 = [0.0] + [s - 0.2 for s in ST[1:]] + [ST[-1] + D[-1] + 0.4, TOTAL]
 T = TITLE; B = BODY
 
@@ -59,49 +61,55 @@ def fifth(t0, t):
     return fr
 
 def scene(i, t):
-    s, e = B0[i], B0[i + 1]; a = ease((t - s) / 0.4); i = KEEP[i] if i < len(KEEP) else 99
+    s, e = B0[i], B0[i + 1]; a = ease((t - s) / 0.4)
     if i == 0:
         fr = photo('m7', t, s, e, z0=1.0, z1=1.12, fx=0.4, fy=0.35)
-        fr = box(fr, 220, [("¿Tu familia", T(90), OSCURO), ("es de Mataró?", T(90), LADRILLO)])
+        fr = box(fr, 280, [("¿Tu familia", T(90), OSCURO), ("es de Mataró?", T(90), LADRILLO)])
         if t > 2.05: fr = box(fr, 1330, [("Lo más probable…", B(56), OSCURO), ("es que no", T(96), LADRILLO)], ease((t - 2.05) / 0.3))
         return fr, 'm7'
     if i == 1:
-        if t < s + 3.2:
-            fr = photo('m1', t, s, s + 3.2, z0=1.0, z1=1.1)
-            fr = box(fr, 220, [("Hace más de 2.000 años", B(52), OSCURO), ("Burriac", T(100), LADRILLO)], a)
-            return fr, 'm1'
-        fr = photo('m2', t, s + 3.2, e, z0=1.0, z1=1.1)
-        fr = box(fr, 220, [("Después, los romanos", B(52), OSCURO), ("Iluro", T(110), LADRILLO)], ease((t - s - 3.2) / 0.3))
+        fr = photo('m2', t, s, e, z0=1.0, z1=1.1)
+        fr = box(fr, 280, [("Y no hablo de", B(54), OSCURO), ("hace mil años…", T(90), LADRILLO)], a)
         return fr, 'm2'
     if i == 2:
-        k = 'm3' if t < s + 3.6 else 'm5'
-        fr = photo(k, t, s, e, z0=1.0, z1=1.1, fx=0.45)
-        fr = box(fr, 220, [("Principios del siglo XX", T(70), LADRILLO), ("familias de otras comarcas", B(50), OSCURO), ("de Cataluña", B(50), OSCURO)], a)
-        if t > s + 3.6: fr = box(fr, 1400, [("a trabajar en las fábricas", T(62), OSCURO)], ease((t - s - 3.6) / 0.3))
+        k = 'mercat' if t < s + 3.6 else 'obrera'
+        fr = photo(k, t, s, e, z0=1.0, z1=1.1, fx=0.5)
+        fr = box(fr, 280, [("Principios del siglo XX", T(70), LADRILLO), ("familias de otras comarcas", B(50), OSCURO), ("de Cataluña", B(50), OSCURO)], a)
+        if t > s + 3.6: fr = box(fr, 1300, [("a trabajar en las fábricas", T(62), OSCURO)], ease((t - s - 3.6) / 0.3))
         return fr, k
     if i == 3:
-        fr = photo('m8', t, s, e, z0=1.0, z1=1.12)
-        fr = box(fr, 220, [("Desde finales de los 40", T(72), OSCURO), ("llegan familias de…", B(52), OSCURO)], a)
+        fr = photo('antonet', t, s, e, z0=1.0, z1=1.1, fx=0.7)
+        fr = box(fr, 280, [("Pero lo más grande", T(78), OSCURO), ("todavía no había pasado…", B(52), LADRILLO)], a)
+        return fr, 'antonet'
+    if i == 4:
+        fr = photo('m3', t, s, e, z0=1.0, z1=1.12)
+        fr = box(fr, 280, [("Desde finales de los 40", T(72), OSCURO), ("llegan familias de…", B(52), OSCURO)], a)
         names = ["Murcia", "Andalucía", "Extremadura"]
         for j, n in enumerate(names):
-            tj = s + 3.6 + j * 0.9
-            if t > tj: fr = box(fr, 1150 + j * 190, [(n, T(78), LADRILLO)], ease((t - tj) / 0.3))
-        return fr, 'm8'
-    if i == 4: return chart(s, t), None
-    if i == 5:
-        fr = photo('m7', t, s, e, z0=1.25, z1=1.4, fx=0.3, fy=0.2)
-        fr = box(fr, 220, [("Barrios enteros", T(80), OSCURO), ("como Rocafonda", T(80), LADRILLO)], a)
-        fr = box(fr, 1400, [("años 60", T(70), OSCURO)], a)
+            tj = s + 3.45 + j * 0.9
+            if t > tj: fr = box(fr, 1000 + j * 170, [(n, T(78), LADRILLO)], ease((t - tj) / 0.3))
+        return fr, 'm3'
+    if i == 5: return chart(s, t), None
+    if i == 6:
+        mid = s + (e - s) * 0.55
+        if t < mid:
+            k = 'usarmy' if t < s + (mid - s) * 0.5 else 'mapa1957'
+            fr = kenburns(I[k], 0, z0=1.0, z1=1.0, fx=0.5, fy=0.5 if k == 'usarmy' else 0.45)
+            fr = box(fr, 280, [("Barrios enteros", T(80), OSCURO)], a)
+            fr = box(fr, 1250, [("1943" if k == 'usarmy' else "1957", T(110), LADRILLO)], 1.0)
+            return fr, k
+        fr = photo('m7', t, mid, e, z0=1.25, z1=1.4, fx=0.3, fy=0.2)
+        fr = box(fr, 280, [("Barrios enteros", T(80), OSCURO), ("como Rocafonda", T(80), LADRILLO)], 1.0)
+        fr = box(fr, 1300, [("años 60", T(70), OSCURO)], ease((t - mid) / 0.3))
         return fr, 'm7'
-    if i == 6: return fifth(s, t), None
     if i == 7:
         fr = warm(photo('m6', t, s, e, z0=1.0, z1=1.1), 0.2)
         fr = box(fr, 300, [("Gente de mil sitios.", T(80), OSCURO), ("Todos mataronenses.", T(84), LADRILLO)], a)
         return fr, 'm6'
     if i == 8:
         fr = photo('m7', t, s, e, z0=1.1, z1=1.16)
-        fr = box(fr, 260, [("¿Y tu familia?", T(96), OSCURO), ("¿De dónde vino?", T(90), LADRILLO)], a)
-        fr = box(fr, 1420, [("Cuéntalo", HEAVY(72), OSCURO)], a)
+        fr = box(fr, 280, [("¿Y tu familia?", T(96), OSCURO), ("¿De dónde vino?", T(90), LADRILLO)], a)
+        fr = box(fr, 1300, [("Cuéntalo", HEAVY(72), OSCURO)], ease((t - s - 0.6) / 0.4))
         return fr, 'm7'
     fr = photo('m7', t, s, e, z0=1.16, z1=1.2)
     fr = box(fr, 300, [("Síguenos", T(110), OSCURO), ("para más historias", T(70), LADRILLO), ("de Mataró", T(70), LADRILLO)], a)
@@ -121,4 +129,4 @@ if __name__ == "__main__":
         print(B0, TOTAL); sys.exit()
     music(FOLD, TOTAL, [[45, 52, 57, 60, 64], [41, 48, 53, 57, 60], [48, 55, 60, 64, 67], [43, 50, 55, 59, 62]])
     encode(frame, TOTAL, f"{FOLD}/video.mp4")
-    mix(FOLD, ST, TOTAL, 'mataronenses_v2.mp4', click_t=B0[-2] + 1.35)
+    mix(FOLD, ST, TOTAL, 'mataronenses_v3.mp4', click_t=B0[-2] + 1.35)
