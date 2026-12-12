@@ -2,10 +2,12 @@ import sys; sys.path.insert(0, '/home/claude/lib')
 from common import *
 FOLD = '/home/claude/reel16'
 D, ST, TOTAL = timeline(FOLD, gap=0.35)
-I = {k: load_fit(f"{FOLD}/img/{k}.jpg") for k in ('r1', 'r3', 'r4', 'r5', 'r7', 'preso', 'puig')}
+I = {k: load_fit(f"{FOLD}/img/{k}.jpg") for k in ('r1', 'r3', 'r4', 'r5', 'r7', 'preso', 'puig', 'mapa1957', 'antiguo', 'ss2')}
 CR = {'r1': "La Riera, 98-100 · Foto: Enric · CC BY-SA 4.0", 'r3': "La Riera, 108 · Foto: Enric · CC BY-SA 4.0",
       'r4': "La Rambla, 40 · Foto: Enric · CC BY-SA 4.0", 'r5': "Riera de Sant Simó · Foto: Pere López Brosa · CC BY-SA 4.0",
-      'r7': "La Riera, 85 · Foto: Enric · CC BY-SA 4.0", 'preso': "La Presó · Foto: Martinge636 · CC BY-SA 4.0", 'puig': "Monumento a Puig i Cadafalch · Foto: Joandrés · CC BY-SA 4.0"}
+      'r7': "La Riera, 85 · Foto: Enric · CC BY-SA 4.0", 'preso': "La Presó · Foto: Martinge636 · CC BY-SA 4.0", 'puig': "Monumento a Puig i Cadafalch · Foto: Joandrés · CC BY-SA 4.0",
+      'mapa1957': "Mataró en 1957 · Mapa: Alex Otero · CC BY-SA 3.0", 'antiguo': "Mataró, principios del s. XX · Postal Zerkowitz · Dominio público",
+      'ss2': "Riera de Sant Simó · Foto: Araceli Merino · CC BY-SA 3.0"}
 B0 = [0.0] + [s - 0.2 for s in ST[1:]] + [ST[-1] + D[-1] + 0.4, TOTAL]
 BLUE = (60, 120, 180)
 
@@ -79,44 +81,48 @@ def scene(i, t):
         if t > 1.6: fr = box(fr, 1300, [("La Riera", T(90), OSCURO), ("era un río", T(110), LADRILLO)], ease((t - 1.6) / 0.3))
         return fr, 'r1'
     if i == 1:
-        fr = schematic(s, t, 1)
-        fr = box(fr, 1600, [("Aquí bajaba la riera de Cirera", B(46), OSCURO)], a)
-        return fr, None
+        p = ease((t - s) / max(0.1, e - s))
+        fr = kenburns(I['mapa1957'], 0, z0=1.25, z1=1.25, fx=0.53, fy=0.02 + 0.6 * p)
+        fr = box(fr, 300, [("Por aquí bajaba", B(52), OSCURO), ("la riera de Cirera", T(78), LADRILLO)], a)
+        if t > s + 2.6: fr = box(fr, 1150, [("por eso La Riera", B(50), OSCURO), ("es curva y ancha", T(72), LADRILLO)], ease((t - s - 2.6) / 0.3))
+        return fr, 'mapa1957'
     if i == 2:
         k = 'r7' if t < s + (e - s) * 0.5 else 'r4'
         fr = photo(k, t, s, e, z0=1.05, z1=1.15)
         fr = water(fr, t, level=0.95 - 0.35 * ease((t - s - 0.5) / 3.0), a=0.5)
         fr = box(fr, 200, [("La Riera y la Rambla", T(72), LADRILLO)], a)
-        if t > s + 2.4: fr = box(fr, 1380, [("el agua entraba", B(52), OSCURO), ("en las casas", T(76), OSCURO)], ease((t - s - 2.4) / 0.3))
+        if t > s + 2.4: fr = box(fr, 1280, [("el agua entraba", B(52), OSCURO), ("en las casas", T(76), OSCURO)], ease((t - s - 2.4) / 0.3))
         return fr, k
     if i == 3:
-        if t < s + 3.9:
-            fr = photo('preso', t, s, s + 3.9, z0=1.0, z1=1.1)
+        if t < s + 4.9:
+            fr = photo('preso', t, s, s + 4.9, z0=1.0, z1=1.1)
             fr = box(fr, 200, [("Más de 100 años", T(80), LADRILLO), ("buscando la solución", B(52), OSCURO)], a)
-            if t > s + 1.6: fr = box(fr, 1380, [("Elies Rogent", T(80), LADRILLO), ("el de la Presó", B(52), OSCURO)], ease((t - s - 1.6) / 0.3))
+            if t > s + 1.6: fr = box(fr, 1280, [("Elies Rogent", T(80), LADRILLO), ("el de la Presó", B(52), OSCURO)], ease((t - s - 1.6) / 0.3))
             return fr, 'preso'
-        fr = photo('puig', t, s + 3.9, e, z0=1.0, z1=1.08, fy=0.3)
+        fr = photo('puig', t, s + 4.9, e, z0=1.0, z1=1.08, fy=0.3)
         fr = box(fr, 1150, [("y hasta", B(52), OSCURO), ("Puig i Cadafalch", T(80), LADRILLO)], ease((t - s - 3.9) / 0.3))
         return fr, 'puig'
     if i == 4:
-        fr = schematic(s, t, 2)
-        fr = box(fr, 1600, [("1916 · el Desviament", T(62), OSCURO)], ease((t - s - 1.5) / 0.3))
-        return fr, None
+        fr = photo('antiguo', t, s, e, z0=1.0, z1=1.12, fx=0.5)
+        fr = box(fr, 260, [("1916", T(120), LADRILLO), ("empiezan a cavar", B(52), OSCURO), ("el Desviament", T(78), OSCURO)], a)
+        return fr, 'antiguo'
     if i == 5:
-        fr = photo('r5', t, s, e, z0=1.0, z1=1.1, fx=0.4)
+        k5 = 'r5' if t < s + (e - s) * 0.5 else 'ss2'
+        fr = photo(k5, t, s, e, z0=1.0, z1=1.1, fx=0.4 if k5 == 'r5' else 0.55)
         fr = box(fr, 200, [("Sigue ahí, escondido", T(70), OSCURO), ("bajo la avenida de América", B(50), LADRILLO)], a)
-        if t > s + 2.6: fr = box(fr, 1380, [("hasta la", B(48), OSCURO), ("riera de Sant Simó", T(66), LADRILLO)], ease((t - s - 2.6) / 0.3))
-        return fr, 'r5'
+        if t > s + 2.6: fr = box(fr, 1280, [("hasta la", B(48), OSCURO), ("riera de Sant Simó", T(66), LADRILLO)], ease((t - s - 2.6) / 0.3))
+        return fr, k5
     if i == 6:
         fr = photo('r3', t, s, e, z0=1.0, z1=1.12, fy=0.45)
         fr = water(fr, t, level=0.82, a=0.28)
         fr = box(fr, 220, [("La próxima vez que", B(52), OSCURO), ("bajes por La Riera…", T(74), LADRILLO)], a)
-        if t > s + 2.6: fr = box(fr, 1380, [("estás caminando", B(54), OSCURO), ("por un río", T(90), LADRILLO)], ease((t - s - 2.6) / 0.3))
+        if t > s + 2.6: fr = box(fr, 1280, [("estás caminando", B(54), OSCURO), ("por un río", T(90), LADRILLO)], ease((t - s - 2.6) / 0.3))
         return fr, 'r3'
     if i == 7:
         fr = photo('r1', t, s, e, z0=1.15, z1=1.22)
-        fr = box(fr, 260, [("¿Te tocó ver alguna", T(74), OSCURO), ("riada en Mataró?", T(80), LADRILLO)], a)
-        fr = box(fr, 1420, [("Cuéntalo", HEAVY(72), OSCURO)], a)
+        a7 = ease((t - s - 0.4) / 0.4)
+        fr = box(fr, 260, [("¿Te tocó ver alguna", T(74), OSCURO), ("riada en Mataró?", T(80), LADRILLO)], a7)
+        fr = box(fr, 1300, [("Cuéntalo", HEAVY(72), OSCURO)], ease((t - s - 1.0) / 0.4))
         return fr, 'r1'
     fr = photo('r1', t, s, e, z0=1.22, z1=1.28)
     fr = box(fr, 300, [("Síguenos", T(110), OSCURO), ("para más historias", T(70), LADRILLO), ("de Mataró", T(70), LADRILLO)], a)
