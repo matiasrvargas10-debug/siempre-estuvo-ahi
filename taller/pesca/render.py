@@ -1,10 +1,11 @@
 import sys, math; sys.path.insert(0, '/home/claude/lib')
 from common import *
+from PIL import ImageFilter
 FOLD = '/home/claude/pesca'
 D, ST, TOTAL = timeline(FOLD, gap=0.45)
-I = {k: load_fit(f"{FOLD}/img/{k}.jpg") for k in ('tapa', 'barre', 'cudons', 'doble6', 'castells', 'stamaria', 'varador')}
+I = {k: load_fit(f"{FOLD}/img/{k}.jpg") for k in ('tapa', 'tapa_doble', 'barre', 'cudons', 'doble6', 'castells', 'stamaria', 'varador')}
 MAS = "Llibretes de Mariano Castellà · Museu Arxiu de Santa Maria · CC BY 4.0"
-CR = {'tapa': MAS, 'barre': MAS, 'cudons': MAS, 'doble6': MAS, 'castells': MAS,
+CR = {'tapa': MAS, 'tapa_doble': MAS, 'barre': MAS, 'cudons': MAS, 'doble6': MAS, 'castells': MAS,
       'stamaria': "Santa Maria de Mataró · Foto: 1997 · CC BY-SA 2.5", 'varador': "Playa del Varador · Foto: Alberto-g-rovi · CC BY 3.0"}
 B0 = [0.0] + [s - 0.2 for s in ST[1:]] + [ST[-1] + D[-1] + 0.4, TOTAL]
 MAR = (11, 46, 46); AQUA = (127, 216, 201)
@@ -78,7 +79,12 @@ SM = [(2320, 800, 2481 - 1240 + 2320 - 2320, 0)]
 def scene(i, t):
     s, e = B0[i], B0[i + 1]; a = ease((t - s) / 0.4); r = t - ST[i] if i < len(ST) else 0
     if i == 0:
-        fr = photo('tapa', t, s, e, z0=1.0, z1=1.12, fx=0.5, fy=0.45)
+        p = (t - s) / (e - s)
+        bg = kenburns(I['tapa_doble'], 0, z0=1.0, z1=1.0).filter(ImageFilter.GaussianBlur(30))
+        bg = Image.blend(bg, Image.new('RGB', (W, H), (20, 14, 12)), 0.5)
+        im = I['tapa_doble']; sc = 1000 / im.width * lerp(1.0, 1.07, ease(p)); fw, fh = int(im.width * sc), int(im.height * sc)
+        bg.paste(im.resize((fw, fh), Image.LANCZOS), ((W - fw) // 2, 1120 - fh // 2))
+        fr = bg
         return box(fr, 300, [("Este cuaderno de Mataró", BODY(52), OSCURO), ("funcionaba", TITLE(86), OSCURO), ("como un GPS", TITLE(104), LADRILLO)]), 'tapa'
     if i == 1:
         fr = photo('barre', t, s, e, z0=1.05, z1=1.18, fx=0.5, fy=0.4)
@@ -115,33 +121,27 @@ def scene(i, t):
         fr = box(fr, 300, [("Apuntó sus señas", BODY(52), OSCURO), ("1898 – 1942", TITLE(110), LADRILLO)], a)
         return fr, 'doble6'
     if i == 7:
-        if r < 4.0:
-            fr = photo('castells', t, s, ST[i] + 4.0, z0=1.0, z1=1.08, fx=0.5, fy=0.4)
-            names = [("Premià", 0.9), ("el Masnou", 1.3), ("Vilassar", 1.7), ("Castell de Malgrat", 3.2)]
-            for j, (n, tj) in enumerate(names):
-                if r > tj: fr = box(fr, 300 + j * 150, [(n, TITLE(62), OSCURO if j < 3 else LADRILLO)], ease((r - tj) / 0.3))
-            return fr, 'castells'
-        if r < 5.8:
-            u = ease((r - 4.0) / 0.6)
+        if r < 3.2:
+            u = ease((r + 0.3) / 0.6)
             bg = shade(kenburns(I['castells'], 0, z0=1.3, z1=1.3, fx=0.5, fy=0.47), 0.6, 0.6)
             bg = Image.blend(bg, Image.new('RGB', (W, H), (20, 16, 12)), 0.55)
             C = I['castells']; pieces = [((600, 760, 1241, 875), (1070, 790, 1241, 862)), ((0, 838, 640, 953), (40, 852, 220, 930))]
-            dd = ImageDraw.Draw(bg, 'RGBA'); yy = 720
+            yy = 720
             for (cx0, cy0, cx1, cy1), (ax, ay, bx, by) in pieces:
-                sc = 1000 / (cx1 - cx0) * lerp(0.92, 1.0, u); pw, ph = int((cx1 - cx0) * sc), int((cy1 - cy0) * sc)
+                sc = 1000 / (cx1 - cx0) * lerp(0.94, 1.0, u); pw, ph = int((cx1 - cx0) * sc), int((cy1 - cy0) * sc)
                 px = (W - pw) // 2; bg.paste(C.crop((cx0, cy0, cx1, cy1)).resize((pw, ph), Image.LANCZOS), (px, yy))
                 dd = ImageDraw.Draw(bg, 'RGBA')
-                if u > 0.9: dd.rounded_rectangle((px + (ax - cx0) * sc, yy + (ay - cy0) * sc, px + (bx - cx0) * sc, yy + (by - cy0) * sc), 16, outline=(181, 69, 47, 255), width=8)
+                if r > 1.2: dd.rounded_rectangle((px + (ax - cx0) * sc, yy + (ay - cy0) * sc, px + (bx - cx0) * sc, yy + (by - cy0) * sc), 16, outline=(181, 69, 47, 255), width=8)
                 yy += ph + 24
-            fr = box(bg, 300, [("algo que ves", BODY(52), OSCURO), ("todos los días…", TITLE(76), OSCURO)])
-            fr = box(fr, 1250, [("«Sante Maria»", TITLE(70), LADRILLO)], ease((r - 4.6) / 0.3))
+            fr = box(bg, 300, [("Uno de esos puntos:", BODY(52), OSCURO), ("algo que ves todos los días", TITLE(60), OSCURO)], a)
+            if r > 1.2: fr = box(fr, 1250, [("«Sante Maria»", TITLE(70), LADRILLO)], ease((r - 1.2) / 0.3))
             return fr, 'castells'
-        fr = photo('stamaria', t, ST[i] + 5.8, e, z0=1.0, z1=1.08, fx=0.45, fy=0.4)
-        return box(fr, 300, [("Santa Maria", TITLE(110), LADRILLO)], ease((r - 5.8) / 0.3)), 'stamaria'
+        fr = photo('stamaria', t, ST[i] + 3.2, e, z0=1.0, z1=1.08, fx=0.45, fy=0.4)
+        return box(fr, 300, [("Santa Maria", TITLE(110), LADRILLO)], ease((r - 3.2) / 0.3)), 'stamaria'
     if i == 8:
         fr = photo('stamaria', t, s, e, z0=1.08, z1=1.16, fx=0.45, fy=0.35)
-        fr = box(fr, 300, [("¿Desde tu barrio", TITLE(80), OSCURO), ("se ve Santa Maria?", TITLE(80), LADRILLO)], a)
-        if r > 2.2: fr = box(fr, 1250, [("Cuéntanos desde dónde", BODY(50), OSCURO)], ease((r - 2.2) / 0.3))
+        fr = box(fr, 300, [("Santa Maria era uno.", TITLE(76), OSCURO)], a)
+        if r > 1.6: fr = box(fr, 1180, [("¿Cuáles crees", TITLE(84), OSCURO), ("que eran los otros?", TITLE(84), LADRILLO)], ease((r - 1.6) / 0.3))
         return fr, 'stamaria'
     fr = photo('varador', t, s, e, z0=1.3, z1=1.36, fx=0.8, fy=0.4)
     fr = box(fr, 300, [("Síguenos", TITLE(110), OSCURO), ("para más historias", TITLE(70), LADRILLO), ("de Mataró", TITLE(70), LADRILLO)], a)
