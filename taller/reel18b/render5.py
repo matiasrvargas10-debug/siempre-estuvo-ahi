@@ -15,42 +15,53 @@ def photo(k, t, s, e, **z):
 def lerp(a, b, u): return a + (b - a) * u
 def fmt(n): return f"{int(n):,}".replace(',', '.')
 SUR = ["García", "Martínez", "Sánchez", "López", "Rodríguez", "Fernández", "González", "Pérez", "Gómez", "Ruiz", "Martín", "Jiménez", "Moreno", "Muñoz", "Hernández", "Díaz", "Navarro", "Torres", "Álvarez", "Romero", "Molina", "Gutiérrez", "Serra", "Serrano", "Ramos", "Vila", "Ferrer", "Soler", "Puig", "Vidal"]
-TW = lambda sz: font("SpecialElite.ttf", sz)
+from functools import lru_cache
+@lru_cache(maxsize=None)
+def TW(sz): return font("SpecialElite.ttf", int(sz))
+TOP, BOT = 300, 1450
 def build_sheet():
-    rows = []; y = 470
-    for j, n in enumerate(SUR):
-        sz = int(lerp(135, 38, j / 29)); lh = int(sz * 1.16); rows.append((n, sz, y, lh)); y += lh
-    Hs = y + 700
+    rows = []; y = TOP
+    c1 = [int(lerp(84, 50, j / 14)) for j in range(15)]; tot1 = sum(int(z * 1.12) for z in c1)
+    for j in range(15):
+        sz = c1[j]; lh = int(sz * 1.12) * (BOT - TOP) // tot1; rows.append((SUR[j], sz, 175, y, lh)); y += lh
+    lh2 = (BOT - TOP) // 15
+    for j in range(15):
+        rows.append((SUR[15 + j], int(lerp(48, 32, j / 14)), 665, TOP + j * lh2, lh2))
     rng = np.random.default_rng(7)
-    base = np.zeros((Hs, W, 3), np.float32); base[:] = (233, 220, 192)
-    noise = rng.normal(0, 9, (Hs // 4, W // 4, 1)).astype(np.float32)
-    noise = np.asarray(Image.fromarray(np.clip(noise + 128, 0, 255).astype(np.uint8)[:, :, 0]).resize((W, Hs), Image.BILINEAR), np.float32)[:, :, None] - 128
+    base = np.zeros((H, W, 3), np.float32); base[:] = (233, 220, 192)
+    noise = rng.normal(0, 9, (H // 4, W // 4)).astype(np.float32)
+    noise = np.asarray(Image.fromarray(np.clip(noise + 128, 0, 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), np.float32)[:, :, None] - 128
     base += noise
-    yy, xx = np.mgrid[0:Hs, 0:W]; vign = 1 - 0.18 * (((xx - W / 2) / (W / 2)) ** 2)
-    base *= vign[:, :, None]
+    yy, xx = np.mgrid[0:H, 0:W]; base *= (1 - 0.18 * (((xx - W / 2) / (W / 2)) ** 2))[:, :, None]
     for k in range(6):
-        cx, cy, r = rng.integers(0, W), rng.integers(0, Hs), rng.integers(80, 220)
+        cx, cy, r = rng.integers(0, W), rng.integers(0, H), rng.integers(80, 220)
         m = np.exp(-(((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * r * r)))[:, :, None]; base -= m * np.array([18, 26, 40])
     sheet = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(sheet)
-    for (n, sz, y, lh) in rows: d.line((0, y + lh - 8, W, y + lh - 8), fill=(150, 160, 175), width=2)
-    d.line((150, 0, 150, Hs), fill=(181, 69, 47), width=3); d.line((158, 0, 158, Hs), fill=(181, 69, 47), width=2)
-    return sheet, rows, Hs
-SHEET, ROWS, HS = build_sheet()
+    for y in range(TOP - 10, BOT + 60, lh2 // 2 if lh2 > 60 else lh2): d.line((0, y, W, y), fill=(160, 168, 182), width=2)
+    d.line((150, 0, 150, H), fill=(181, 69, 47), width=3); d.line((158, 0, 158, H), fill=(181, 69, 47), width=2)
+    d.line((640, TOP - 20, 640, BOT + 40), fill=(181, 69, 47, 120), width=2)
+    return sheet, rows
+SHEET, ROWS = build_sheet()
+_r = np.random.default_rng(11)
+START = [(float(_r.uniform(200, 880)), float(_r.uniform(420, 1400))) for _ in ROWS]
+RED = (0, 4, 9, 22, 28)
 def padron(r):
-    T = 3.6; fr = SHEET.copy(); d = ImageDraw.Draw(fr)
-    k = r / T * len(ROWS)
-    for j, (n, sz, y, lh) in enumerate(ROWS):
-        if k <= j: break
-        nch = len(n) if k >= j + 1 else int(len(n) * (k - j) + 0.999)
-        c = LADRILLO if j in (0, 4, 9, 22, 28) else (38, 30, 26)
-        d.text((185, y + lh - 8 - int(sz * 1.05)), n[:nch], font=TW(sz), fill=c)
-    cur = ROWS[min(int(k), len(ROWS) - 1)]
-    off = min(max(cur[2] + cur[3] - 1350, 0), HS - H)
-    view = fr.crop((0, int(off), W, int(off) + H))
-    view = box(view, 150, [("Tu apellido", TITLE(80), OSCURO), ("cuenta de dónde vienes", BODY(48), LADRILLO)])
-    dv = ImageDraw.Draw(view); t2 = "Apellidos más comunes del Maresme · Idescat 2025"; f2 = BODY(30)
-    dv.text(((W - dv.textlength(t2, font=f2)) / 2, H - 330), t2, font=f2, fill=(60, 45, 35))
-    return view
+    fr = SHEET.copy(); d = ImageDraw.Draw(fr)
+    t0, step, fly = 0.45, 0.105, 0.32
+    for j, (n, sz, x, y, lh) in enumerate(ROWS):
+        tj = t0 + j * step
+        if r < tj: break
+        u = ease((r - tj) / fly); c = LADRILLO if j in RED else (38, 30, 26)
+        big = 140; f = TW(lerp(big, sz, u))
+        tw = d.textlength(n, font=f)
+        sx, sy = START[j]; sx = min(max(sx - tw / 2, 40), W - 40 - tw) if u < 1 else 0
+        px = lerp(sx, x, u) if u < 1 else x; py = lerp(sy, y + lh - 6 - sz, u) if u < 1 else y + lh - 6 - sz
+        d.text((px, py), n, font=f, fill=c)
+    ab = 1 - ease((r - 0.3) / 0.3)
+    if ab > 0: fr = box(fr, 300, [("Tu apellido", TITLE(80), OSCURO), ("cuenta de dónde vienes", BODY(48), LADRILLO)], ab)
+    dv = ImageDraw.Draw(fr); t2 = "Apellidos más comunes del Maresme · Idescat 2025"; f2 = BODY(30)
+    dv.text(((W - dv.textlength(t2, font=f2)) / 2, H - 340), t2, font=f2, fill=(60, 45, 35))
+    return fr
 def scene(i, t):
     s, e = B0[i], B0[i + 1]; a = ease((t - s) / 0.4); r = t - ST[i] if i < len(ST) else 0
     if i == 0:
@@ -93,7 +104,7 @@ def scene(i, t):
         fr = box(fr, 300, [("Barrios enteros", TITLE(80), OSCURO), ("como Rocafonda", TITLE(80), LADRILLO)], a)
         return box(fr, 1250, [("años 60", TITLE(70), OSCURO)], ease((r - 1.8) / 0.3)), 'm7'
     if i == 9:
-        return padron(max(0, t - s - 0.2)), None
+        return padron(max(0, t - ST[i] + 0.2)), None
     if i == 10:
         fr = photo('m6', t, s, e, z0=1.0, z1=1.1)
         fr = box(fr, 300, [("Mataró es catalana…", TITLE(76), OSCURO)], a)
@@ -119,4 +130,4 @@ if __name__ == "__main__":
         print([round(x, 2) for x in B0], TOTAL); sys.exit()
     music(FOLD, TOTAL, [[45, 52, 57, 60, 64], [41, 48, 53, 57, 60], [43, 50, 55, 59, 62], [40, 47, 52, 55, 59]])
     encode(frame, TOTAL, f"{FOLD}/video.mp4")
-    mix(FOLD, ST, TOTAL, 'mataronenses_v5.mp4', click_t=B0[-2] + 1.35)
+    mix(FOLD, ST, TOTAL, 'mataronenses_v6.mp4', click_t=B0[-2] + 1.35)
