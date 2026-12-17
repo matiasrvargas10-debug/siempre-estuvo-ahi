@@ -23,7 +23,7 @@ def scene(i, t):
         return box(fr, 300, [("¿Qué te hace", TITLE(90), OSCURO), ("de Mataró?", TITLE(100), LADRILLO)]), 'antonet'
     if i == 1:
         fr = photo('mercat', t, s, e, z0=1.0, z1=1.12, fx=0.5)
-        return box(fr, 300, [("Pregúntale a tu abuela", TITLE(70), OSCURO), ("de dónde es", TITLE(80), LADRILLO)], a), 'mercat'
+        return box(fr, 300, [("Pregúntale a tu madre…", TITLE(70), OSCURO), ("o a tu abuela,", TITLE(70), OSCURO), ("de dónde es", TITLE(80), LADRILLO)], a), 'mercat'
     if i == 2:
         fr = photo('obrera', t, s, e, z0=1.0, z1=1.12, fx=0.5)
         return box(fr, 300, [("Principios del siglo XX", TITLE(66), LADRILLO), ("de otras comarcas de Cataluña", BODY(46), OSCURO), ("a las fábricas", BODY(46), OSCURO)], a), 'obrera'
