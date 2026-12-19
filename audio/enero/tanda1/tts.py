@@ -1,6 +1,6 @@
 import json,sys,os,subprocess,urllib.request
 K=open('/home/claude/.eleven_key').read().strip()
-G=json.load(open('t1b.json'))
+G=json.load(open(os.environ.get('GJ','t1b.json')))
 def tts(text,out,q=False):
     st=0.30 if q else 0.45
     body=json.dumps({"text":text,"model_id":"eleven_multilingual_v2","language_code":"es",
