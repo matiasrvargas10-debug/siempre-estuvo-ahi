@@ -68,7 +68,7 @@ def credit(fr, k):
 def follow_button(fr, t0, t):
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     p = t - t0
-    bw, bh = 520, 130; x0, y0 = CX - bw / 2, 1100
+    bw, bh = 520, 130; x0, y0 = CX - bw / 2, 1020
     clicked = p > 1.4
     col = (60, 60, 60, 255) if clicked else (0, 149, 246, 255)
     sc = 0.92 if 1.25 < p < 1.45 else 1.0
@@ -133,6 +133,27 @@ def bg(i, t):
     if k == "s": return sig_shot((t - s) / (e - s))
     return shade(kenburns(IMG[k], (t - s) / (e - s), **z))
 
+def card(fr, lines, a=1.0, bottom=1490):
+    """tarjeta compacta abajo a la izquierda; lines = [(texto, fuente, color, alfa_linea)]"""
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    L = []
+    for s_, f, c, la in lines:
+        while d.textlength(s_, font=f) > 780: f = font(f.path.split("/")[-1], f.size - 2)
+        L.append((s_, f, c, la))
+    hs = [int(f.size * 1.2) for (_, f, _, _) in L]; ws = [d.textlength(s_, font=f) for (s_, f, _, _) in L]
+    bw = max(ws) + 64; bh = sum(hs) + 40; x0 = 56; y0 = bottom - bh
+    d.rounded_rectangle((x0, y0, x0 + bw, bottom), 22, fill=CREMA + (int(228 * a),))
+    d.rectangle((x0, y0 + 18, x0 + 7, bottom - 18), fill=LADRILLO + (int(255 * a),))
+    yy = y0 + 18
+    for (s_, f, c, la), h in zip(L, hs):
+        d.text((x0 + 34, yy), s_, font=f, fill=c + (int(255 * a * la),)); yy += h
+    fr = fr.convert("RGBA"); fr.alpha_composite(ov); return fr.convert("RGB")
+
+def credit(fr, k):
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    d.text((58, 262), CRED[k], font=BODY(22), fill=(255, 255, 255, 190), stroke_width=1, stroke_fill=(0, 0, 0, 140))
+    fr = fr.convert("RGBA"); fr.alpha_composite(ov); return fr.convert("RGB")
+
 def frame(t):
     i = max(j for j, c in enumerate(CUTS) if t >= c[0])
     s, k, _ = CUTS[i]
@@ -140,35 +161,33 @@ def frame(t):
     if i > 0 and t - s < 0.3: fr = Image.blend(bg(i - 1, s - 0.001), fr, ease((t - s) / 0.3))
     sc = max(j for j, v in enumerate(SCN) if t >= v); ss = SCN[sc]
     a = ease((t - ss) / 0.4); T = TITLE; B = BODY
+    def ap(t0): return ease((t - t0) / 0.3) if t > t0 else 0.0
     if sc == 0:
-        fr = box(fr, 270, [("23 de diciembre", T(80), OSCURO), ("hace 70 años", T(100), LADRILLO)])
-        if t > 2.5: fr = box(fr, 1260, [("moría uno de los vecinos", B(50), OSCURO), ("más famosos de Mataró", B(50), OSCURO)], ease((t - 2.5) / 0.3))
+        fr = card(fr, [("23 de diciembre", B(40), OSCURO, 1), ("hace 70 años", T(64), LADRILLO, 1)] +
+                  ([("moría uno de los vecinos", B(36), OSCURO, ap(2.5)), ("más famosos de Mataró", B(36), OSCURO, ap(2.5))] if t > 2.5 else []), 1.0)
     elif sc == 1:
-        fr = box(fr, 270, [("Josep", T(80), OSCURO), ("Puig i Cadafalch", T(92), LADRILLO), ("Mataró, 1867", B(54), OSCURO)], a)
-        if t > 7.50: fr = box(fr, 1260, [("Nació en El Carreró, 39", T(64), OSCURO)], ease((t - 7.50) / 0.3))
+        fr = card(fr, [("Josep", B(40), OSCURO, 1), ("Puig i Cadafalch", T(64), LADRILLO, 1), ("Mataró, 1867", B(36), OSCURO, 1)] +
+                  ([("Nació en El Carreró, 39", B(36), OSCURO, ap(7.5))] if t > 7.5 else []), a)
     elif sc == 2:
         if t < 15.37:
-            fr = box(fr, 270, [("Arquitecto municipal", T(76), LADRILLO), ("de Mataró", T(76), OSCURO)], a)
+            fr = card(fr, [("Arquitecto municipal", T(58), LADRILLO, 1), ("de Mataró, 1892-1896", B(36), OSCURO, 1)], a)
         else:
-            fr = box(fr, 270, [("Tapas de alcantarilla", T(76), LADRILLO), ("proyecto de 1894", T(70), OSCURO)], ease((t - 15.37) / 0.3))
-            if t < 17.30: fr = box(fr, 1260, [("Diseñó el mercado cubierto", B(50), OSCURO), ("y la red de cloacas", B(50), OSCURO)], ease((t - 15.37) / 0.3))
+            lines = [("Tapas de alcantarilla", T(58), LADRILLO, 1), ("proyecto de 1894", B(40), OSCURO, 1)]
+            if t < 17.30: lines.append(("Diseñó el mercado cubierto y la red de cloacas", B(32), OSCURO, 1))
+            fr = card(fr, lines, ap(15.37))
     elif sc == 3:
-        fr = box(fr, 270, [("En Mataró:", B(54), OSCURO), ("Casa Coll i Regàs", T(86), LADRILLO)], a)
-        fr = box(fr, 1260, [("Carrer d'Argentona, 55", T(64), OSCURO)], a)
+        fr = card(fr, [("En Mataró", B(36), OSCURO, 1), ("Casa Coll i Regàs", T(62), LADRILLO, 1), ("Carrer d'Argentona, 55", B(36), OSCURO, 1)], a)
     elif sc == 4:
-        fr = box(fr, 270, [("En Barcelona:", B(54), OSCURO), ("Casa de les Punxes", T(86), LADRILLO)], a)
-        fr = box(fr, 1260, [("Avinguda Diagonal", T(64), OSCURO)], a)
+        fr = card(fr, [("En Barcelona", B(36), OSCURO, 1), ("Casa de les Punxes", T(62), LADRILLO, 1), ("Avinguda Diagonal", B(36), OSCURO, 1)], a)
     elif sc == 5:
-        lines = [("70 años después", T(86), LADRILLO), ("sus edificios siguen ahí…", B(52), OSCURO)]
-        if t > 34.16: lines.append(("aunque pasemos sin mirarlos", B(46), OSCURO))
-        fr = box(fr, 270, lines, a)
-        if t > 34.16: fr = box(fr, 1260, [("Hecha por el escultor", B(50), OSCURO), ("Manuel Cusachs", T(70), LADRILLO)], ease((t - 34.16) / 0.3))
+        if t < 34.16:
+            fr = card(fr, [("70 años después", T(62), LADRILLO, 1), ("sus edificios siguen ahí…", B(38), OSCURO, 1)], a)
+        else:
+            fr = card(fr, [("Hecha por el escultor", B(38), OSCURO, 1), ("Manuel Cusachs", T(62), LADRILLO, 1)], ap(34.16))
     elif sc == 6:
-        fr = box(fr, 270, [("Y tú…", T(90), OSCURO), ("¿te habías fijado?", T(80), LADRILLO)], a)
-        fr = box(fr, 1260, [("Sí o no", HEAVY(72), OSCURO)], a)
+        fr = card(fr, [("Y tú…", B(44), OSCURO, 1), ("¿te habías fijado?", T(66), LADRILLO, 1), ("Sí o no", B(40), OSCURO, 1)], a)
     elif sc == 7:
-        fr = box(fr, 290, [("Síguenos", T(110), OSCURO), ("para más historias", T(66), LADRILLO),
-                           ("que siempre", T(66), LADRILLO), ("estuvieron ahí", T(66), LADRILLO)], a)
+        fr = card(fr, [("Síguenos", T(70), OSCURO, 1), ("para más historias que", B(40), LADRILLO, 1), ("siempre estuvieron ahí", B(40), LADRILLO, 1)], a)
         fr = follow_button(fr, ss, t)
     return credit(fr, k)
 
