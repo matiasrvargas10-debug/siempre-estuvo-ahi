@@ -68,7 +68,7 @@ def credit(fr, k):
 def follow_button(fr, t0, t):
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     p = t - t0
-    bw, bh = 520, 130; x0, y0 = CX - bw / 2, 1020
+    bw, bh = 520, 130; x0, y0 = CX - bw / 2, 1270
     clicked = p > 1.4
     col = (60, 60, 60, 255) if clicked else (0, 149, 246, 255)
     sc = 0.92 if 1.25 < p < 1.45 else 1.0
@@ -133,7 +133,7 @@ def bg(i, t):
     if k == "s": return sig_shot((t - s) / (e - s))
     return shade(kenburns(IMG[k], (t - s) / (e - s), **z))
 
-def card(fr, lines, a=1.0, bottom=1490):
+def card(fr, lines, a=1.0, bottom=1730):
     """tarjeta compacta abajo a la izquierda; lines = [(texto, fuente, color, alfa_linea)]"""
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     L = []
@@ -151,7 +151,7 @@ def card(fr, lines, a=1.0, bottom=1490):
 
 def credit(fr, k):
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-    d.text((58, 262), CRED[k], font=BODY(22), fill=(255, 255, 255, 190), stroke_width=1, stroke_fill=(0, 0, 0, 140))
+    f = BODY(24); d.text((W - d.textlength(CRED[k], font=f) - 36, H - 62), CRED[k], font=f, fill=(255, 255, 255, 190), stroke_width=1, stroke_fill=(0, 0, 0, 140))
     fr = fr.convert("RGBA"); fr.alpha_composite(ov); return fr.convert("RGB")
 
 def frame(t):
