@@ -1,0 +1,87 @@
+{
+ "tema": "san_juan",
+ "ajustes": "Narrador siempre, speed 0.75, stability 0.45, style 0.4; preguntas stability 0.30 style 0.6 (mejor de 3 tomas por subida de tono); -1.5 semitonos; <break 0.6s> en cada …",
+ "pausa_entre_frases_s": 1.0,
+ "frases": [
+  {
+   "n": 1,
+   "pantalla": "Es la noche de San Juan, tienes ocho años y no vas a dormir.",
+   "voz": "Es la noche de San Juan, tienes ocho años y no vas a dormir.",
+   "archivo": "s01.wav",
+   "dur": 4.06,
+   "whisper": "Es la noche de San Juan, tienes ocho años y no vas a dormir."
+  },
+  {
+   "n": 2,
+   "pantalla": "Toda la tarde guardando petardos en el bolsillo.",
+   "voz": "Toda la tarde guardando petardos en el bolsillo.",
+   "archivo": "s02.wav",
+   "dur": 3.35,
+   "whisper": "Toda la tarde guardando petardos en el bolsillo."
+  },
+  {
+   "n": 3,
+   "pantalla": "En la mesa, la coca… y tú buscando la fruta de arriba.",
+   "voz": "En la mesa, la coca <break time=\"0.6s\"/> y tú buscando la fruta de arriba.",
+   "archivo": "s03.wav",
+   "dur": 4.12,
+   "whisper": "En la mesa la coca.  Y tú buscando la fruta de arriba."
+  },
+  {
+   "n": 4,
+   "pantalla": "Bajáis todos a la playa.",
+   "voz": "Bajáis todos a la playa.",
+   "archivo": "s04.wav",
+   "dur": 1.87,
+   "whisper": "Bajáis todos a la playa."
+  },
+  {
+   "n": 5,
+   "pantalla": "El fuego, la música, la arena todavía caliente.",
+   "voz": "El fuego, la música, la arena todavía caliente.",
+   "archivo": "s05.wav",
+   "dur": 3.51,
+   "whisper": "El fuego, la música, la arena todavía caliente."
+  },
+  {
+   "n": 6,
+   "pantalla": "Tu padre te dice que tengas cuidado… y tú ya estás corriendo.",
+   "voz": "Tu padre te dice que tengas cuidado <break time=\"0.6s\"/> y tú ya estás corriendo.",
+   "archivo": "s06.wav",
+   "dur": 4.69,
+   "whisper": "Tu padre te dice que tengas cuidado y tú ya estás corriendo."
+  },
+  {
+   "n": 7,
+   "pantalla": "A medianoche, el mar lleno de gente.",
+   "voz": "A medianoche, el mar lleno de gente.",
+   "archivo": "s07.wav",
+   "dur": 2.73,
+   "whisper": "A medianoche, el mar lleno de gente."
+  },
+  {
+   "n": 8,
+   "pantalla": "Y vuelves a casa oliendo a pólvora y a sal.",
+   "voz": "Y vuelves a casa oliendo a pólvora y a sal.",
+   "archivo": "s08.wav",
+   "dur": 2.92,
+   "whisper": "Y vuelves a casa oliendo a pólvora y a sal."
+  },
+  {
+   "n": 9,
+   "pantalla": "Esa noche siempre estuvo ahí.",
+   "voz": "Esa noche siempre estuvo ahí.",
+   "archivo": "s09.wav",
+   "dur": 1.86,
+   "whisper": "Esa noche siempre estuvo ahí."
+  },
+  {
+   "n": 10,
+   "pantalla": "¿En qué playa pasabas tú San Juan?",
+   "voz": "¿En qué playa pasabas tú San Juan?",
+   "archivo": "s10.wav",
+   "dur": 2.38,
+   "whisper": "¿En qué playa pasabas tú, San Juan?"
+  }
+ ]
+}

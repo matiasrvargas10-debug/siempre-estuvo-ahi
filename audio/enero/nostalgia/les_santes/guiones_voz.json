@@ -1,0 +1,100 @@
+{
+ "tema": "les_santes",
+ "ajustes": "Narrador siempre, speed 0.75, stability 0.45, style 0.4; preguntas stability 0.30 style 0.6 (mejor de 3 tomas por subida de tono); -1.5 semitonos; <break 0.6s> en cada …",
+ "pausa_entre_frases_s": 1.0,
+ "frases": [
+  {
+   "n": 1,
+   "pantalla": "Es julio, tienes ocho años y en Mataró empieza Les Santes.",
+   "voz": "Es julio, tienes ocho años y en Mataró empieza Les Santes.",
+   "archivo": "s01.wav",
+   "dur": 4.27,
+   "whisper": "Es Julio, tienes ocho años y en Mataró empieza Lesantes."
+  },
+  {
+   "n": 2,
+   "pantalla": "Las calles se llenan desde temprano.",
+   "voz": "Las calles se llenan desde temprano.",
+   "archivo": "s02.wav",
+   "dur": 2.41,
+   "whisper": "Las calles se llenan desde temprano."
+  },
+  {
+   "n": 3,
+   "pantalla": "Los gigantes pasan tan cerca que te da un poco de miedo.",
+   "voz": "Los gigantes pasan tan cerca que te da un poco de miedo.",
+   "archivo": "s03.wav",
+   "dur": 3.96,
+   "whisper": "Los gigantes pasan tan cerca que te da un poco de miedo."
+  },
+  {
+   "n": 4,
+   "pantalla": "Tú, en hombros de tu padre, para verlo todo.",
+   "voz": "Tú, en hombros de tu padre, para verlo todo.",
+   "archivo": "s04.wav",
+   "dur": 3.2,
+   "whisper": "Tú en hombros de tu Padre para verlo todo."
+  },
+  {
+   "n": 5,
+   "pantalla": "Música en cada esquina.",
+   "voz": "Música en cada esquina.",
+   "archivo": "s05.wav",
+   "dur": 1.64,
+   "whisper": "música en cada esquina."
+  },
+  {
+   "n": 6,
+   "pantalla": "Un helado que se derrite más rápido de lo que puedes comer.",
+   "voz": "Un helado que se derrite más rápido de lo que puedes comer.",
+   "archivo": "s06.wav",
+   "dur": 4.18,
+   "whisper": "Un helado que se derrite más rápido de lo que puedes comer."
+  },
+  {
+   "n": 7,
+   "pantalla": "Y por la noche, los fuegos… y todo el mundo mirando al cielo.",
+   "voz": "Y por la noche, los fuegos <break time=\"0.6s\"/> y todo el mundo mirando al cielo.",
+   "archivo": "s07.wav",
+   "dur": 4.58,
+   "whisper": "y por la noche los fuegos, y todo el mundo mirando al cielo."
+  },
+  {
+   "n": 8,
+   "pantalla": "Llegas a casa agotado… y feliz.",
+   "voz": "Llegas a casa agotado <break time=\"0.6s\"/> y feliz.",
+   "archivo": "s08.wav",
+   "dur": 3.13,
+   "whisper": "Llegas a casa agotado y feliz."
+  },
+  {
+   "n": 9,
+   "pantalla": "Esa fiesta siempre estuvo ahí.",
+   "voz": "Esa fiesta siempre estuvo ahí.",
+   "archivo": "s09.wav",
+   "dur": 2.19,
+   "whisper": "Esa fiesta siempre estuvo ahí."
+  },
+  {
+   "n": 10,
+   "pantalla": "¿Cuál es tu primer recuerdo de Les Santes?",
+   "voz": "¿Cuál es tu primer recuerdo de Les Santes?",
+   "archivo": "s10.wav",
+   "dur": 2.85,
+   "whisper": "¿Cuál es tu primer recuerdo de lesantes? (es y ca)"
+  }
+ ],
+ "alternativas": {
+  "s01_alt.wav": {
+   "voz": "Es julio, tienes ocho años y en Mataró empieza la fiesta mayor.",
+   "pantalla": "Les Santes",
+   "dur": 4.61
+  },
+  "s10_alt.wav": {
+   "voz": "¿Cuál es tu primer recuerdo de la fiesta mayor?",
+   "pantalla": "¿Cuál es tu primer recuerdo de Les Santes?",
+   "dur": 2.81
+  }
+ },
+ "nota": "«Les Santes» sale como «Lesantes» (Whisper es y ca), que es como suena en catalán. Si a Matías no le convence, usar s01_alt y s10_alt (la voz dice «la fiesta mayor» y el nombre va solo en pantalla)."
+}

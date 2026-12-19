@@ -1,0 +1,87 @@
+{
+ "tema": "nochevieja",
+ "ajustes": "Narrador siempre, speed 0.75, stability 0.45, style 0.4; preguntas stability 0.30 style 0.6 (mejor de 3 tomas por subida de tono); -1.5 semitonos; <break 0.6s> en cada …",
+ "pausa_entre_frases_s": 1.0,
+ "frases": [
+  {
+   "n": 1,
+   "pantalla": "Es Nochevieja, tienes ocho años y hoy te dejan quedarte despierto.",
+   "voz": "Es Nochevieja, tienes ocho años y hoy te dejan quedarte despierto.",
+   "archivo": "s01.wav",
+   "dur": 4.67,
+   "whisper": "Es noche vieja, tienes ocho años y hoy te dejan quedarte despierto."
+  },
+  {
+   "n": 2,
+   "pantalla": "En la mesa, el mantel bueno otra vez.",
+   "voz": "En la mesa, el mantel bueno otra vez.",
+   "archivo": "s02.wav",
+   "dur": 2.44,
+   "whisper": "En la mesa el mantel bueno otra vez."
+  },
+  {
+   "n": 3,
+   "pantalla": "Tu madre cuenta las uvas… doce para cada uno.",
+   "voz": "Tu madre cuenta las uvas <break time=\"0.6s\"/> doce para cada uno.",
+   "archivo": "s03.wav",
+   "dur": 3.68,
+   "whisper": "Tu madre cuenta las uvas. Doce para cada uno."
+  },
+  {
+   "n": 4,
+   "pantalla": "Alguien ya está nervioso por si no le da tiempo.",
+   "voz": "Alguien ya está nervioso por si no le da tiempo.",
+   "archivo": "s04.wav",
+   "dur": 3.14,
+   "whisper": "Alguien ya está nervioso por si no le da tiempo."
+  },
+  {
+   "n": 5,
+   "pantalla": "La tele encendida, el reloj en la pantalla. Todos callados.",
+   "voz": "La tele encendida, el reloj en la pantalla. Todos callados.",
+   "archivo": "s05.wav",
+   "dur": 4.53,
+   "whisper": "La tele encendida. El reloj en la pantalla. Todos callados."
+  },
+  {
+   "n": 6,
+   "pantalla": "Suenan las campanadas… y nadie consigue tragar a tiempo.",
+   "voz": "Suenan las campanadas <break time=\"0.6s\"/> y nadie consigue tragar a tiempo.",
+   "archivo": "s06.wav",
+   "dur": 4.46,
+   "whisper": "Suenan las campanadas y nadie consigue tragar a tiempo."
+  },
+  {
+   "n": 7,
+   "pantalla": "Risas, besos, el cava que salpica.",
+   "voz": "Risas, besos, el cava que salpica.",
+   "archivo": "s07.wav",
+   "dur": 2.65,
+   "whisper": "Risas, besos, el cava que salpica."
+  },
+  {
+   "n": 8,
+   "pantalla": "Y tú, con la boca llena, pensando que ya eres mayor.",
+   "voz": "Y tú, con la boca llena, pensando que ya eres mayor.",
+   "archivo": "s08.wav",
+   "dur": 3.54,
+   "whisper": "Y tú con la boca llena pensando que ya eres mayor."
+  },
+  {
+   "n": 9,
+   "pantalla": "Han pasado muchos años… y esa noche siempre estuvo ahí.",
+   "voz": "Han pasado muchos años <break time=\"0.6s\"/> y esa noche siempre estuvo ahí.",
+   "archivo": "s09.wav",
+   "dur": 4.15,
+   "whisper": "Han pasado muchos años, y esa noche siempre estuvo ahí."
+  },
+  {
+   "n": 10,
+   "pantalla": "¿Con quién comías las uvas cuando eras pequeño?",
+   "voz": "¿Con quién comías las uvas cuando eras pequeño?",
+   "archivo": "s10.wav",
+   "dur": 3.24,
+   "whisper": "¿Con quién comías las uvas cuando eras pequeño?"
+  }
+ ]
+}

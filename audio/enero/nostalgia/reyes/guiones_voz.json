@@ -1,0 +1,87 @@
+{
+ "tema": "reyes",
+ "ajustes": "Narrador siempre, speed 0.75, stability 0.45, style 0.4; preguntas stability 0.30 style 0.6 (mejor de 3 tomas por subida de tono); -1.5 semitonos; <break 0.6s> en cada …",
+ "pausa_entre_frases_s": 1.0,
+ "frases": [
+  {
+   "n": 1,
+   "pantalla": "Es seis de enero, tienes ocho años y te despiertas antes que nadie.",
+   "voz": "Es seis de enero, tienes ocho años y te despiertas antes que nadie.",
+   "archivo": "s01.wav",
+   "dur": 4.72,
+   "whisper": "Es 6 de enero, tienes 8 años y te despiertas antes que nadie."
+  },
+  {
+   "n": 2,
+   "pantalla": "Anoche dejaste los zapatos limpios… y agua para los camellos.",
+   "voz": "Anoche dejaste los zapatos limpios <break time=\"0.6s\"/> y agua para los camellos.",
+   "archivo": "s02.wav",
+   "dur": 4.82,
+   "whisper": "Anoche dejaste los zapatos limpios y agua para los camellos."
+  },
+  {
+   "n": 3,
+   "pantalla": "El pasillo está a oscuras. No haces ruido.",
+   "voz": "El pasillo está a oscuras. No haces ruido.",
+   "archivo": "s03.wav",
+   "dur": 2.87,
+   "whisper": "El pasillo está a oscuras, no haces ruido."
+  },
+  {
+   "n": 4,
+   "pantalla": "Te asomas al comedor… y ahí están.",
+   "voz": "Te asomas al comedor <break time=\"0.6s\"/> y ahí están.",
+   "archivo": "s04.wav",
+   "dur": 3.09,
+   "whisper": "te asomas al comedor. Y ahí están."
+  },
+  {
+   "n": 5,
+   "pantalla": "Papel de regalo por todas partes.",
+   "voz": "Papel de regalo por todas partes.",
+   "archivo": "s05.wav",
+   "dur": 2.51,
+   "whisper": "Papel de regalo por todas partes."
+  },
+  {
+   "n": 6,
+   "pantalla": "Y un trozo de carbón dulce, por si acaso.",
+   "voz": "Y un trozo de carbón dulce, por si acaso.",
+   "archivo": "s06.wav",
+   "dur": 2.76,
+   "whisper": "y un trozo de carbón dulce por si acaso."
+  },
+  {
+   "n": 7,
+   "pantalla": "Despiertas a tus hermanos a gritos.",
+   "voz": "Despiertas a tus hermanos a gritos.",
+   "archivo": "s07.wav",
+   "dur": 2.68,
+   "whisper": "Despiertas a tus hermanos a gritos."
+  },
+  {
+   "n": 8,
+   "pantalla": "Ese olor a juguete nuevo… nunca se olvida.",
+   "voz": "Ese olor a juguete nuevo <break time=\"0.6s\"/> nunca se olvida.",
+   "archivo": "s08.wav",
+   "dur": 3.43,
+   "whisper": "Ese olor a juguete nuevo nunca se olvida."
+  },
+  {
+   "n": 9,
+   "pantalla": "Esa mañana siempre estuvo ahí.",
+   "voz": "Esa mañana siempre estuvo ahí.",
+   "archivo": "s09.wav",
+   "dur": 1.9,
+   "whisper": "Esa mañana siempre estuvo ahí."
+  },
+  {
+   "n": 10,
+   "pantalla": "¿Qué regalo de Reyes no olvidarás nunca?",
+   "voz": "¿Qué regalo de Reyes no olvidarás nunca?",
+   "archivo": "s10.wav",
+   "dur": 2.59,
+   "whisper": "¿Qué regalo de reyes no olvidarás nunca?"
+  }
+ ]
+}
