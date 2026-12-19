@@ -1,0 +1,79 @@
+{
+ "tema": "cole_6",
+ "ajustes": "Narrador siempre, speed 0.75, stability 0.45, style 0.4; preguntas stability 0.30 style 0.6 (mejor de 3 tomas por subida de tono); -1.5 semitonos; <break 0.6s> en cada …",
+ "pausa_entre_frases_s": 1.0,
+ "frases": [
+  {
+   "n": 1,
+   "pantalla": "Es septiembre, tienes seis años y mañana empieza el cole.",
+   "voz": "Es septiembre, tienes seis años y mañana empieza el cole.",
+   "archivo": "s01.wav",
+   "dur": 3.84,
+   "whisper": "Es septiembre, tienes seis años y mañana empieza el cole."
+  },
+  {
+   "n": 2,
+   "pantalla": "Anoche forraste los libros con plástico… y se quedaron burbujas.",
+   "voz": "Anoche forraste los libros con plástico <break time=\"0.6s\"/> y se quedaron burbujas.",
+   "archivo": "s02.wav",
+   "dur": 5.52,
+   "whisper": "La noche forraste los libros con plástico y se quedaron burbujas."
+  },
+  {
+   "n": 3,
+   "pantalla": "El estuche nuevo, los lápices sin estrenar.",
+   "voz": "El estuche nuevo, los lápices sin estrenar.",
+   "archivo": "s03.wav",
+   "dur": 3.18,
+   "whisper": "El estuche nuevo, los lápices sin estrenar."
+  },
+  {
+   "n": 4,
+   "pantalla": "Tu madre te peina con agua… muy fuerte.",
+   "voz": "Tu madre te peina con agua <break time=\"0.6s\"/> muy fuerte.",
+   "archivo": "s04.wav",
+   "dur": 3.24,
+   "whisper": "Tu madre te peina con agua. Muy fuerte."
+  },
+  {
+   "n": 5,
+   "pantalla": "En la puerta, todos con la ropa nueva.",
+   "voz": "En la puerta, todos con la ropa nueva.",
+   "archivo": "s05.wav",
+   "dur": 2.45,
+   "whisper": "Y en la puerta, todos con la ropa nueva."
+  },
+  {
+   "n": 6,
+   "pantalla": "Y ese olor a goma de borrar y a cuaderno.",
+   "voz": "Y ese olor a goma de borrar y a cuaderno.",
+   "archivo": "s06.wav",
+   "dur": 2.67,
+   "whisper": "Y ese olor a goma de borrar y a cuaderno."
+  },
+  {
+   "n": 7,
+   "pantalla": "Buscas a tu amigo del año pasado…",
+   "voz": "Buscas a tu amigo del año pasado <break time=\"0.6s\"/>",
+   "archivo": "s07.wav",
+   "dur": 2.26,
+   "whisper": "Buscas a tu amigo del año pasado."
+  },
+  {
+   "n": 8,
+   "pantalla": "Ese día siempre estuvo ahí.",
+   "voz": "Ese día siempre estuvo ahí.",
+   "archivo": "s08.wav",
+   "dur": 2.1,
+   "whisper": "Ese día siempre estuvo ahí."
+  },
+  {
+   "n": 9,
+   "pantalla": "¿Cómo se llamaba tu primer cole?",
+   "voz": "¿Cómo se llamaba tu primer cole?",
+   "archivo": "s09.wav",
+   "dur": 1.85,
+   "whisper": "¿Cómo se llamaba tu primer cole?"
+  }
+ ]
+}

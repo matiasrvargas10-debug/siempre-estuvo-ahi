@@ -1,0 +1,79 @@
+{
+ "tema": "san_juan_15",
+ "ajustes": "Narrador siempre, speed 0.75, stability 0.45, style 0.4; preguntas stability 0.30 style 0.6 (mejor de 3 tomas por subida de tono); -1.5 semitonos; <break 0.6s> en cada …",
+ "pausa_entre_frases_s": 1.0,
+ "frases": [
+  {
+   "n": 1,
+   "pantalla": "Es la noche de San Juan, tienes quince años y por primera vez sales sin tus padres.",
+   "voz": "Es la noche de San Juan, tienes quince años y por primera vez sales sin tus padres.",
+   "archivo": "s01.wav",
+   "dur": 5.67,
+   "whisper": "Es la noche de San Juan, tienes 15 años y por primera vez sales sin tus padres."
+  },
+  {
+   "n": 2,
+   "pantalla": "Tu madre te repite la hora de volver… tres veces.",
+   "voz": "Tu madre te repite la hora de volver <break time=\"0.6s\"/> tres veces.",
+   "archivo": "s02.wav",
+   "dur": 4.22,
+   "whisper": "Tu madre te repite la hora de volver.  Tres veces."
+  },
+  {
+   "n": 3,
+   "pantalla": "Bajas a la playa con tu pandilla.",
+   "voz": "Bajas a la playa con tu pandilla.",
+   "archivo": "s03.wav",
+   "dur": 2.29,
+   "whisper": "Bajas a la playa con tu pandilla."
+  },
+  {
+   "n": 4,
+   "pantalla": "Petardos, música, el fuego en la arena.",
+   "voz": "Petardos, música, el fuego en la arena.",
+   "archivo": "s04.wav",
+   "dur": 2.99,
+   "whisper": "Betardos Música. El fuego en la arena."
+  },
+  {
+   "n": 5,
+   "pantalla": "Alguien que te gusta está sentado cerca… y no te atreves a hablarle.",
+   "voz": "Alguien que te gusta está sentado cerca <break time=\"0.6s\"/> y no te atreves a hablarle.",
+   "archivo": "s05.wav",
+   "dur": 5.09,
+   "whisper": "La alguien que te gusta está sentado cerca y no te atreves a hablarle."
+  },
+  {
+   "n": 6,
+   "pantalla": "A medianoche, todos al agua, vestidos.",
+   "voz": "A medianoche, todos al agua, vestidos.",
+   "archivo": "s06.wav",
+   "dur": 3.24,
+   "whisper": "A medianoche, todos al agua, vestidos."
+  },
+  {
+   "n": 7,
+   "pantalla": "Vuelves a casa tarde, mojado y oliendo a pólvora.",
+   "voz": "Vuelves a casa tarde, mojado y oliendo a pólvora.",
+   "archivo": "s07.wav",
+   "dur": 3.68,
+   "whisper": "Vuelves a casa tarde, mojado y oliendo a pólvora."
+  },
+  {
+   "n": 8,
+   "pantalla": "Esa noche siempre estuvo ahí.",
+   "voz": "Esa noche siempre estuvo ahí.",
+   "archivo": "s08.wav",
+   "dur": 1.79,
+   "whisper": "Esa noche siempre estuvo ahí."
+  },
+  {
+   "n": 9,
+   "pantalla": "¿Con quién pasabas tú San Juan?",
+   "voz": "¿Con quién pasabas tú San Juan?",
+   "archivo": "s09.wav",
+   "dur": 2.13,
+   "whisper": "¿Con quién pasabas tú, San Juan?"
+  }
+ ]
+}

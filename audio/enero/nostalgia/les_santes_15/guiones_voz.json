@@ -1,0 +1,79 @@
+{
+ "tema": "les_santes_15",
+ "ajustes": "Narrador siempre, speed 0.75, stability 0.45, style 0.4; preguntas stability 0.30 style 0.6 (mejor de 3 tomas por subida de tono); -1.5 semitonos; <break 0.6s> en cada …",
+ "pausa_entre_frases_s": 1.0,
+ "frases": [
+  {
+   "n": 1,
+   "pantalla": "Es julio, tienes quince años y en Mataró empieza Les Santes.",
+   "voz": "Es julio, tienes quince años y en Mataró empieza Les Santes.",
+   "archivo": "s01.wav",
+   "dur": 4.52,
+   "whisper": "Es julio, tienes quince años y en Mataró empieza Lesantes."
+  },
+  {
+   "n": 2,
+   "pantalla": "Este año no vas con tus padres. Vas con los amigos.",
+   "voz": "Este año no vas con tus padres. Vas con los amigos.",
+   "archivo": "s02.wav",
+   "dur": 3.69,
+   "whisper": "Este año no vas con tus padres, vas con los amigos."
+  },
+  {
+   "n": 3,
+   "pantalla": "Las calles llenas, la música en cada esquina.",
+   "voz": "Las calles llenas, la música en cada esquina.",
+   "archivo": "s03.wav",
+   "dur": 3.23,
+   "whisper": "Las calles llenas, la música en cada esquina."
+  },
+  {
+   "n": 4,
+   "pantalla": "Los gigantes pasan… y ya no te dan miedo.",
+   "voz": "Los gigantes pasan <break time=\"0.6s\"/> y ya no te dan miedo.",
+   "archivo": "s04.wav",
+   "dur": 3.58,
+   "whisper": "Los gigantes pasan y ya no te dan miedo."
+  },
+  {
+   "n": 5,
+   "pantalla": "Te gastas en una noche lo que ahorraste en un mes.",
+   "voz": "Te gastas en una noche lo que ahorraste en un mes.",
+   "archivo": "s05.wav",
+   "dur": 3.72,
+   "whisper": "Te gastas en una noche lo que ahorraste en un mes."
+  },
+  {
+   "n": 6,
+   "pantalla": "Por la noche, los fuegos… y todo el mundo mirando al cielo.",
+   "voz": "Por la noche, los fuegos <break time=\"0.6s\"/> y todo el mundo mirando al cielo.",
+   "archivo": "s06.wav",
+   "dur": 4.46,
+   "whisper": "Por la noche los fuegos y todo el mundo mirando al cielo."
+  },
+  {
+   "n": 7,
+   "pantalla": "Y vuelves a casa con las primeras luces del día.",
+   "voz": "Y vuelves a casa con las primeras luces del día.",
+   "archivo": "s07.wav",
+   "dur": 3.3,
+   "whisper": "Y vuelves a casa con las primeras luces del día."
+  },
+  {
+   "n": 8,
+   "pantalla": "Esa fiesta siempre estuvo ahí.",
+   "voz": "Esa fiesta siempre estuvo ahí.",
+   "archivo": "s08.wav",
+   "dur": 2.08,
+   "whisper": "Esa fiesta siempre estuvo ahí."
+  },
+  {
+   "n": 9,
+   "pantalla": "¿Cuál es tu mejor recuerdo de Les Santes?",
+   "voz": "¿Cuál es tu mejor recuerdo de Les Santes?",
+   "archivo": "s09.wav",
+   "dur": 2.78,
+   "whisper": "¿Cuál es tu mejor recuerdo de lesantes?"
+  }
+ ]
+}

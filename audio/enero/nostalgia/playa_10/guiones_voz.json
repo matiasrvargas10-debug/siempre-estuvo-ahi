@@ -1,0 +1,79 @@
+{
+ "tema": "playa_10",
+ "ajustes": "Narrador siempre, speed 0.75, stability 0.45, style 0.4; preguntas stability 0.30 style 0.6 (mejor de 3 tomas por subida de tono); -1.5 semitonos; <break 0.6s> en cada …",
+ "pausa_entre_frases_s": 1.0,
+ "frases": [
+  {
+   "n": 1,
+   "pantalla": "Es agosto, tienes diez años y te vas a la playa.",
+   "voz": "Es agosto, tienes diez años y te vas a la playa.",
+   "archivo": "s01.wav",
+   "dur": 3.2,
+   "whisper": "Y es agosto, tienes 10 años y te vas a la playa."
+  },
+  {
+   "n": 2,
+   "pantalla": "Tu madre carga la nevera, la sombrilla y las toallas.",
+   "voz": "Tu madre carga la nevera, la sombrilla y las toallas.",
+   "archivo": "s02.wav",
+   "dur": 3.76,
+   "whisper": "Tu madre carga la nevera, la sombrilla y las toallas."
+  },
+  {
+   "n": 3,
+   "pantalla": "El tren pasa al lado de la arena… y tú lo saludas.",
+   "voz": "El tren pasa al lado de la arena <break time=\"0.6s\"/> y tú lo saludas.",
+   "archivo": "s03.wav",
+   "dur": 4.05,
+   "whisper": "El tren pasa al lado de la arena y tú lo saludas."
+  },
+  {
+   "n": 4,
+   "pantalla": "Bocadillo de tortilla, con un poco de arena.",
+   "voz": "Bocadillo de tortilla, con un poco de arena.",
+   "archivo": "s04.wav",
+   "dur": 3.1,
+   "whisper": "Bocadillo de tortilla con un poco de arena."
+  },
+  {
+   "n": 5,
+   "pantalla": "No te metas, que acabas de comer.",
+   "voz": "No te metas, que acabas de comer.",
+   "archivo": "s05.wav",
+   "dur": 2.22,
+   "whisper": "No te metas, que acabas de comer."
+  },
+  {
+   "n": 6,
+   "pantalla": "Horas en el agua, hasta tener los labios morados.",
+   "voz": "Horas en el agua, hasta tener los labios morados.",
+   "archivo": "s06.wav",
+   "dur": 3.62,
+   "whisper": "horas en el agua, hasta tener los labios morados."
+  },
+  {
+   "n": 7,
+   "pantalla": "Y de vuelta, la piel salada y los pies llenos de arena.",
+   "voz": "Y de vuelta, la piel salada y los pies llenos de arena.",
+   "archivo": "s07.wav",
+   "dur": 3.43,
+   "whisper": "Y de vuelta la piel salada y los pies llenos de arena."
+  },
+  {
+   "n": 8,
+   "pantalla": "Ese verano siempre estuvo ahí.",
+   "voz": "Ese verano siempre estuvo ahí.",
+   "archivo": "s08.wav",
+   "dur": 2.0,
+   "whisper": "Ese verano siempre estuvo ahí."
+  },
+  {
+   "n": 9,
+   "pantalla": "¿A qué playa del Maresme ibas de pequeño?",
+   "voz": "¿A qué playa del Maresme ibas de pequeño?",
+   "archivo": "s09.wav",
+   "dur": 2.67,
+   "whisper": "¿A qué playa del mares me ibas de pequeño?"
+  }
+ ]
+}

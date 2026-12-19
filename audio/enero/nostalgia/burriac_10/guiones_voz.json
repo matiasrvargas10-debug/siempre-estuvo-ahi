@@ -1,0 +1,71 @@
+{
+ "tema": "burriac_10",
+ "ajustes": "Narrador siempre, speed 0.75, stability 0.45, style 0.4; preguntas stability 0.30 style 0.6 (mejor de 3 tomas por subida de tono); -1.5 semitonos; <break 0.6s> en cada …",
+ "pausa_entre_frases_s": 1.0,
+ "frases": [
+  {
+   "n": 1,
+   "pantalla": "Tienes diez años y hoy el cole sube a Burriac.",
+   "voz": "Tienes diez años y hoy el cole sube a Burriac.",
+   "archivo": "s01.wav",
+   "dur": 3.6,
+   "whisper": "Tienes 10 años y hoy el cole sube a Burriac."
+  },
+  {
+   "n": 2,
+   "pantalla": "La mochila con el bocadillo y la cantimplora.",
+   "voz": "La mochila con el bocadillo y la cantimplora.",
+   "archivo": "s02.wav",
+   "dur": 2.99,
+   "whisper": "La mochila con el bocadillo y la cantimplora."
+  },
+  {
+   "n": 3,
+   "pantalla": "La subida se hace eterna… y alguien siempre se queja.",
+   "voz": "La subida se hace eterna <break time=\"0.6s\"/> y alguien siempre se queja.",
+   "archivo": "s03.wav",
+   "dur": 4.34,
+   "whisper": "La subida se hace eterna y alguien siempre se queja."
+  },
+  {
+   "n": 4,
+   "pantalla": "Arriba, un castillo de verdad.",
+   "voz": "Arriba, un castillo de verdad.",
+   "archivo": "s04.wav",
+   "dur": 2.42,
+   "whisper": "Y arriba, un castillo de verdad."
+  },
+  {
+   "n": 5,
+   "pantalla": "Y abajo, todo el Maresme… y el mar.",
+   "voz": "Y abajo, todo el Maresme <break time=\"0.6s\"/> y el mar.",
+   "archivo": "s05.wav",
+   "dur": 3.09,
+   "whisper": "y abajo todo el maresme, y el mar."
+  },
+  {
+   "n": 6,
+   "pantalla": "Buscas tu casa desde ahí arriba.",
+   "voz": "Buscas tu casa desde ahí arriba.",
+   "archivo": "s06.wav",
+   "dur": 2.24,
+   "whisper": "Buscas tu casa desde ahí arriba."
+  },
+  {
+   "n": 7,
+   "pantalla": "Esa vista siempre estuvo ahí.",
+   "voz": "Esa vista siempre estuvo ahí.",
+   "archivo": "s07.wav",
+   "dur": 2.02,
+   "whisper": "Esa vista siempre estuvo ahí."
+  },
+  {
+   "n": 8,
+   "pantalla": "¿Subiste alguna vez a Burriac de pequeño?",
+   "voz": "¿Subiste alguna vez a Burriac de pequeño?",
+   "archivo": "s08.wav",
+   "dur": 2.59,
+   "whisper": "¿Subiste alguna vez a Burriac de pequeño?"
+  }
+ ]
+}

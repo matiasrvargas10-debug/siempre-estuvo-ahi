@@ -1,0 +1,119 @@
+{
+ "tema": "nochebuena_v3",
+ "ajustes": "Narrador siempre, speed 0.75, stability 0.45, style 0.4; preguntas stability 0.30 style 0.6 (mejor de 3 tomas por subida de tono); -1.5 semitonos; <break 0.6s> en cada …",
+ "pausa_entre_frases_s": 1.0,
+ "frases": [
+  {
+   "n": 1,
+   "pantalla": "Es Nochebuena, tienes ocho años y huele a casa.",
+   "voz": "Es Nochebuena, tienes ocho años y huele a casa.",
+   "archivo": "s01.wav",
+   "dur": 3.37,
+   "whisper": "Es Nochebuena, tienes ocho años y huele a casa."
+  },
+  {
+   "n": 2,
+   "pantalla": "Tu madre te manda a por pan.",
+   "voz": "Tu madre te manda a por pan.",
+   "archivo": "s02.wav",
+   "dur": 1.78,
+   "whisper": "Tu madre te manda a por pan."
+  },
+  {
+   "n": 3,
+   "pantalla": "Y desde la escalera… ya huele a cocina.",
+   "voz": "Y desde la escalera <break time=\"0.6s\"/> ya huele a cocina.",
+   "archivo": "s03.wav",
+   "dur": 3.1,
+   "whisper": "Y desde la escalera ya huele a cocina."
+  },
+  {
+   "n": 4,
+   "pantalla": "En el comedor, la mesa extendida y el mantel de los días buenos.",
+   "voz": "En el comedor, la mesa extendida y el mantel de los días buenos.",
+   "archivo": "s04.wav",
+   "dur": 4.82,
+   "whisper": "En el comedor, la mesa extendida y el mantel de los días buenos."
+  },
+  {
+   "n": 5,
+   "pantalla": "Llegan los primos, los tíos, la abuela con su abrigo largo.",
+   "voz": "Llegan los primos, los tíos, la abuela con su abrigo largo.",
+   "archivo": "s05.wav",
+   "dur": 3.82,
+   "whisper": "Llegan los primos, los tíos, la abuela con su abrigo largo."
+  },
+  {
+   "n": 6,
+   "pantalla": "No caben todos… y da igual.",
+   "voz": "No caben todos <break time=\"0.6s\"/> y da igual.",
+   "archivo": "s06.wav",
+   "dur": 2.5,
+   "whisper": "No caben todos.  Y da igual."
+  },
+  {
+   "n": 7,
+   "pantalla": "Los mayores hablan todos a la vez.",
+   "voz": "Los mayores hablan todos a la vez.",
+   "archivo": "s07.wav",
+   "dur": 2.24,
+   "whisper": "Los mayores hablan todos a la vez."
+  },
+  {
+   "n": 8,
+   "pantalla": "Tú solo esperas el turrón.",
+   "voz": "Tú solo esperas el turrón.",
+   "archivo": "s08.wav",
+   "dur": 1.78,
+   "whisper": "Tú solo esperas el turrón."
+  },
+  {
+   "n": 9,
+   "pantalla": "Te dejan quedarte hasta tarde…",
+   "voz": "Te dejan quedarte hasta tarde <break time=\"0.6s\"/>",
+   "archivo": "s09.wav",
+   "dur": 1.89,
+   "whisper": "Te dejan quedarte hasta tarde."
+  },
+  {
+   "n": 10,
+   "pantalla": "y te duermes en el sofá, oyendo risas en la cocina.",
+   "voz": "y te duermes en el sofá, oyendo risas en la cocina.",
+   "archivo": "s10.wav",
+   "dur": 3.57,
+   "whisper": "Y te duermes en el sofá, oyendo risas en la cocina."
+  },
+  {
+   "n": 11,
+   "pantalla": "Hoy esa mesa tiene otras caras.",
+   "voz": "Hoy esa mesa tiene otras caras.",
+   "archivo": "s11.wav",
+   "dur": 2.45,
+   "whisper": "Hoy esa mesa tiene otras caras."
+  },
+  {
+   "n": 12,
+   "pantalla": "Algunas sillas están vacías.",
+   "voz": "Algunas sillas están vacías.",
+   "archivo": "s12.wav",
+   "dur": 2.33,
+   "whisper": "Algunas sillas están vacías."
+  },
+  {
+   "n": 13,
+   "pantalla": "Pero esa noche… siempre estuvo ahí.",
+   "voz": "Pero esa noche <break time=\"0.6s\"/> siempre estuvo ahí.",
+   "archivo": "s13.wav",
+   "dur": 3.13,
+   "whisper": "pero esa noche siempre estuvo ahí."
+  },
+  {
+   "n": 14,
+   "pantalla": "¿Qué es lo primero que recuerdas de esas Nochebuenas?",
+   "voz": "¿Qué es lo primero que recuerdas de esas Nochebuenas?",
+   "archivo": "s14.wav",
+   "dur": 3.29,
+   "whisper": "¿Qué es lo primero que recuerdas de esas nochebuenas?"
+  }
+ ]
+}

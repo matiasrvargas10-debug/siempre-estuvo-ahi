@@ -1,0 +1,71 @@
+{
+ "tema": "fabrica_14",
+ "ajustes": "Narrador siempre, speed 0.75, stability 0.45, style 0.4; preguntas stability 0.30 style 0.6 (mejor de 3 tomas por subida de tono); -1.5 semitonos; <break 0.6s> en cada …",
+ "pausa_entre_frases_s": 1.0,
+ "frases": [
+  {
+   "n": 1,
+   "pantalla": "Tienes catorce años y hoy es tu primer día en la fábrica.",
+   "voz": "Tienes catorce años y hoy es tu primer día en la fábrica.",
+   "archivo": "s01.wav",
+   "dur": 3.81,
+   "whisper": "Tienes 14 años y hoy es tu primer día en la fábrica."
+  },
+  {
+   "n": 2,
+   "pantalla": "Tu madre te despierta cuando todavía es de noche.",
+   "voz": "Tu madre te despierta cuando todavía es de noche.",
+   "archivo": "s02.wav",
+   "dur": 3.39,
+   "whisper": "Tu madre te despierta cuando todavía es de noche."
+  },
+  {
+   "n": 3,
+   "pantalla": "El ruido de las máquinas se oye desde la calle.",
+   "voz": "El ruido de las máquinas se oye desde la calle.",
+   "archivo": "s03.wav",
+   "dur": 2.98,
+   "whisper": "El ruido de las máquinas se oye desde la calle."
+  },
+  {
+   "n": 4,
+   "pantalla": "Una mujer mayor te enseña cómo se hace.",
+   "voz": "Una mujer mayor te enseña cómo se hace.",
+   "archivo": "s04.wav",
+   "dur": 2.79,
+   "whisper": "Una mujer mayor te enseña cómo se hace."
+  },
+  {
+   "n": 5,
+   "pantalla": "Las manos te duelen la primera semana.",
+   "voz": "Las manos te duelen la primera semana.",
+   "archivo": "s05.wav",
+   "dur": 2.89,
+   "whisper": "Las manos te duelen la primera semana."
+  },
+  {
+   "n": 6,
+   "pantalla": "El primer sobre con el sueldo… entero para casa.",
+   "voz": "El primer sobre con el sueldo <break time=\"0.6s\"/> entero para casa.",
+   "archivo": "s06.wav",
+   "dur": 4.44,
+   "whisper": "El primer sobre con el sueldo.  Entero para casa."
+  },
+  {
+   "n": 7,
+   "pantalla": "Esa fábrica siempre estuvo ahí.",
+   "voz": "Esa fábrica siempre estuvo ahí.",
+   "archivo": "s07.wav",
+   "dur": 2.14,
+   "whisper": "Esa fábrica siempre estuvo ahí."
+  },
+  {
+   "n": 8,
+   "pantalla": "¿A qué edad empezaste a trabajar tú?",
+   "voz": "¿A qué edad empezaste a trabajar tú?",
+   "archivo": "s08.wav",
+   "dur": 2.32,
+   "whisper": "¿La qué edad empezaste a trabajar tú?"
+  }
+ ]
+}
