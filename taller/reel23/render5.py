@@ -16,6 +16,7 @@ def load(p, m=2600):
     im = Image.open(p).convert("RGB"); im.thumbnail((m, m), Image.LANCZOS); return im
 IMG = {k: load(f"k{k}.jpg") for k in range(1, 7)}
 IMG["p"] = load("plano_1894.jpg")
+for _n in (17, 18, 63, 64, 84): IMG[f"n{_n}"] = load(f"n{_n}.jpg")
 _pp = IMG["p"]; _pad = Image.new("RGB", (_pp.width, _pp.height + 330)); _pad.paste(_pp, (0, 0))
 _pad.paste(_pp.crop((0, _pp.height - 330, _pp.width, _pp.height)).transpose(Image.FLIP_TOP_BOTTOM), (0, _pp.height))
 IMG["s"] = _pad
@@ -26,6 +27,7 @@ CRED = {1: "Casa natal (El Carreró, 39) · Foto: Martinge636 · CC BY-SA 4.0",
         5: "Casa de les Punxes · Foto: Mutari · dominio público",
         6: "Monumento a Puig i Cadafalch · Foto: Joandrés · CC BY-SA 4.0",
         "s": "Plano de cloacas de Mataró, 1894 · Wikimedia Commons · dominio público",
+        "n17": "Casa Coll i Regàs · Foto: Siempre estuvo ahí", "n18": "Casa Coll i Regàs · Foto: Siempre estuvo ahí", "n63": "Casa Coll i Regàs · Foto: Siempre estuvo ahí", "n64": "Casa Coll i Regàs · Foto: Siempre estuvo ahí", "n84": "Casa Coll i Regàs · Foto: Siempre estuvo ahí",
         "p": "Plano de cloacas de Mataró, 1894 · Wikimedia Commons · dominio público"}
 
 def ease(x): x = max(0, min(1, x)); return x * x * (3 - 2 * x)
@@ -85,7 +87,7 @@ def follow_button(fr, t0, t):
 
 # cortes (inicio, imagen, zoom) — ninguno dura más de 3 s
 CUTS = [
-    (0.00, 2, dict(z0=1.0, z1=1.10, fx=0.5, fy=0.5)),
+    (0.00, "n84", dict(z0=1.0, z1=1.08, fx=0.5, fy=0.5)),
     (2.80, 1, dict(z0=1.0, z1=1.10, fx=0.5, fy=0.35)),
     (5.60, 1, dict(z0=1.15, z1=1.30, fx=0.5, fy=0.25)),
     (8.00, 1, dict(z0=1.6, z1=1.8, fx=0.38, fy=0.47)),
@@ -93,17 +95,17 @@ CUTS = [
     (12.87, "p", dict(z0=1.0, z1=1.12, fx=0.30, fy=0.45)),
     (15.37, "p", dict(z0=1.3, z1=1.5, fx=0.22, fy=0.40)),
     (17.30, "s", dict(z0=1.40, z1=1.48, fx=(0.66, 0.85), fy=0.652)),
-    (19.13, 2, dict(z0=1.0, z1=1.10, fx=0.5, fy=0.5)),
-    (21.50, 3, dict(z0=1.0, z1=1.10, fx=0.5, fy=0.55)),
-    (23.90, 2, dict(z0=1.5, z1=1.65, fx=0.5, fy=0.35)),
+    (19.13, "n64", dict(z0=1.0, z1=1.08, fx=0.55, fy=0.5)),
+    (21.50, "n18", dict(z0=1.9, z1=2.05, fx=0.17, fy=0.72)),
+    (23.90, "n84", dict(z0=1.35, z1=1.5, fx=0.5, fy=0.55)),
     (26.20, 4, dict(z0=1.0, z1=1.10, fx=0.55, fy=0.5)),
     (28.80, 5, dict(z0=1.0, z1=1.10, fx=0.5, fy=0.35)),
-    (31.46, 3, dict(z0=1.3, z1=1.45, fx=0.5, fy=0.25)),
+    (31.46, "n17", dict(z0=1.0, z1=1.08, fx=0.45, fy=0.5)),
     (34.16, 6, dict(z0=1.0, z1=1.08, fx=0.5, fy=0.5)),
     (35.70, 6, dict(z0=1.45, z1=1.6, fx=0.47, fy=0.22)),
-    (37.28, 2, dict(z0=1.15, z1=1.22, fx=0.5, fy=0.35)),
-    (39.74, 3, dict(z0=1.1, z1=1.2, fx=0.5, fy=0.45)),
-    (42.20, 2, dict(z0=1.22, z1=1.30, fx=0.5, fy=0.35)),
+    (37.28, "n63", dict(z0=1.6, z1=1.7, fx=0.5, fy=0.33)),
+    (39.74, "n84", dict(z0=1.12, z1=1.2, fx=0.5, fy=0.42)),
+    (42.20, "n63", dict(z0=1.0, z1=1.06, fx=0.45, fy=0.5)),
 ]
 TOTAL = 44.65
 ENDS = [c[0] for c in CUTS[1:]] + [TOTAL]
