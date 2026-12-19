@@ -1,0 +1,30 @@
+{
+ "lineas": [
+  "Es Nochebuena, tienes ocho años y huele a casa.",
+  "Tu madre te manda a por pan, y desde la escalera ya huele a cocina.",
+  "En el comedor, la mesa extendida y el mantel de los días buenos.",
+  "Llegan los primos, los tíos, la abuela con su abrigo largo.",
+  "No caben todos… y da igual.",
+  "Los mayores hablan todos a la vez. Tú solo esperas el turrón.",
+  "Te dejan quedarte hasta tarde… y te duermes en el sofá, oyendo risas en la cocina.",
+  "Hoy esa mesa tiene otras caras.",
+  "Algunas sillas están vacías.",
+  "Pero esa noche… siempre estuvo ahí.",
+  "¿Qué es lo primero que recuerdas de esas Nochebuenas?"
+ ],
+ "duraciones": [
+  3.150862,
+  3.989093,
+  3.988005,
+  3.627891,
+  2.68712,
+  3.913764,
+  5.273129,
+  2.099977,
+  1.865147,
+  2.507732,
+  3.204195
+ ],
+ "nota": "s6 = toma 2 (Whisper OK); s10 = pregunta, toma 2 de 3 (sube el tono)",
+ "ajustes": "Narrador siempre, stability 0.45 style 0.4 speed 0.82; pregunta stability 0.30 style 0.6; -1.5 semitonos"
+}
