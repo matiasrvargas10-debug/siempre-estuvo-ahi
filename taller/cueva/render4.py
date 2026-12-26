@@ -85,7 +85,7 @@ def H_(u,p):
 Q=R.Q; PL=R.PL; PN=PL+' · Efecto de noche'
 C=[(0,A_,PN),(s['2a']-.45,B_,PL),(s['2b']-.35,C_,PL+' · Recreación'),(s['4']-.55,D_,Q),(s['5']-.45,E,PN),(s['6a']-.45,F,Q),(s['7a']-.45,G_,Q),(s['8a']-.45,H_,PL)]
 E_=[c[0] for c in C[1:]]+[TOTAL]
-K=[(0,(('¿Conoces','T',68),('este castillo?','T',68))),(s['1b2']-.1,(('¿Y sus','T',68),('túneles?','T',68))),(C[1][0],(('Del rey Juan II','T',60),('al barón Pere Joan Ferrer · 1471','B',36))),
+K=[(0,(('Seguro que conoces','T',64),('este castillo','T',64))),(s['1b2']-.1,(('¿Y sus','T',68),('túneles?','T',68))),(C[1][0],(('Del rey Juan II','T',60),('al barón Pere Joan Ferrer · 1471','B',36))),
  (C[2][0],(('Cuentan que hay','B',42),('un túnel secreto','T',64))),(s['3']-.1,(('¿Y adónde','T',66),('lleva?','T',66))),(C[3][0]+.35,(('La cueva de las brujas','T',60),('Cova de les Bruixes','B',38))),
  (C[4][0],(('Magia oscura','T',66),('en el castillo, dice la leyenda','B',36))),(C[5][0],(('Antes de las brujas…','B',42),)),(s['6b']-.1,(('Era de','B',42),('una diosa','T',76))),
  (C[6][0],(('Templo íbero','T',66),('s. IV-I a. C.','B',42))),(s['7b']-.1,(('El templo','T',64),('de la fertilidad','T',64),('s. IV-I a. C.','B',36))),(C[7][0],(('¿Tú la','T',68),('conoces?','T',68))),
